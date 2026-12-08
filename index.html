@@ -110,7 +110,7 @@ const course=(y,m,d,k,t,s)=>add(y,m,d,{k,t,s,h:k=='long'?H5:H3});
 add(2026,12,6,{k:'short',t:'Corso — Immacolata',h:['10:30–13:30','3 ore']});
 add(2026,12,7,{k:'short',t:'Corso — Immacolata',h:['10:30–13:30','3 ore']});
 // Natale
-add(2026,12,28,{k:'ev',t:'Parco RES: pattinaggio e pizzata',s:'Giornata extra al posto della pista; dettagli in arrivo nel gruppo',h:['Orari da comunicare','']});
+add(2026,12,28,{k:'long',t:'Corso di Natale + Parco RES',s:'Pattinaggio e pizzata al Parco RES — orario e organizzazione da confermare',h:H5,tag:'extra'});
 for(const[d,m,y]of[[29,12,2026],[30,12,2026],[31,12,2026],[2,1,2027],[3,1,2027],[4,1,2027],[5,1,2027]])course(y,m,d,'long','Corso di Natale','Con pausa pranzo');
 add(2027,1,6,{k:'ev',t:'Scadenza saldo quota',s:'Secondo 50% del pacchetto stagionale',h:['Entro oggi','']});
 // Weekend
