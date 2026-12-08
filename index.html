@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendario Evo Top</title>
+<meta name="claude:search" content="Calendario della stagione di un corso di sci per ragazzi, mese per mese, con le giornate da 5 ore e da 3 ore, gli orari e le giornate speciali come gare e serate. In alto c'è il prossimo appuntamento; si può filtrare per tipo di giornata. Somiglia a un cartello delle piste o a uno skipass stagionale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chiaro e allegro, da bacheca della scuola sci
+   IDEA: i cartelli delle piste — colori rosso/blu/nero = tipo di giornata
+   PICTURE: il prossimo appuntamento grande, come un cartello in cima alla seggiovia
+   COLOUR: neve bianca, rosso Evo Top dominante, blu pista come supporto, nero per gli eventi
+   TYPE: Barlow Condensed per date e titoli, Barlow per il testo; LAYOUT: mesi in colonna, giorni come righe con orario grande */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#0d1420);--card:light-dark(#fff,#16202f);--ink:light-dark(#121a26,#e9eef5);--mute:light-dark(#5d6b7c,#93a1b3);--line:light-dark(#dde4ec,#263345);--red:#d7263d;--blue:#1f5fd1;--blk:light-dark(#121a26,#f1c84b);--blkInk:light-dark(#fff,#121a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--red);color:#fff;padding:28px 0 84px}
+.top h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;opacity:.9}
+.next{margin-top:-64px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgb(0 0 0/.12);display:grid;grid-template-columns:auto 1fr;overflow:hidden}
+.sign{width:128px;display:grid;place-items:center;text-align:center;color:#fff;padding:18px 10px}
+.sign .d{font:800 64px/1 "Barlow Condensed",sans-serif}
+.sign .m{font:700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-top:4px}
+.nx{padding:18px 20px}
+.nx small{color:var(--mute);font-weight:600}
+.nx .big{font-size:34px;font-weight:700;line-height:1.1;margin:2px 0 4px}
+.nx .when{font-size:17px}
+.cd{display:inline-block;margin-top:8px;background:var(--bg);border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px}
+@media(max-width:520px){.next{grid-template-columns:1fr}.sign{width:auto;grid-auto-flow:column;gap:12px;justify-content:start;padding:12px 18px}.sign .d{font-size:44px}}
+</style>
+<header class="top"><div class="wrap">
+<h1>Team Evo Top 26/27 — Monte Pora</h1>
+<p>Ritrovo sempre al Bar Nani · fine al Bar Nani (16:30) o all'arrivo della seggiovia Termen</p>
+</div></header>
+<div class="wrap"><section class="next" id="next" aria-live="polite"></section></div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{font:600 15px Barlow,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dot{width:14px;height:14px;border-radius:3px;flex:none}
+.legend{color:var(--mute);font-size:14px;margin:0 0 10px}
+.tog{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);margin:4px 0 0;min-height:44px}
+.tog input{width:20px;height:20px}
+</style>
+<div class="wrap">
+<div class="bar" role="group" aria-label="Filtra per tipo">
+<button class="chip" data-f="all" aria-pressed="true">Tutto</button>
+<button class="chip" data-f="long" aria-pressed="false"><span class="dot" style="background:var(--red)"></span>5 ore</button>
+<button class="chip" data-f="short" aria-pressed="false"><span class="dot" style="background:var(--blue)"></span>3 ore</button>
+<button class="chip" data-f="ev" aria-pressed="false"><span class="dot" style="background:var(--blk)"></span>Eventi e scadenze</button>
+</div>
+<label class="tog"><input type="checkbox" id="past"> Mostra anche le giornate passate</label>
+</div>
+
+<style>
+.month{margin:26px 0 0}
+.month h2{font-size:28px;margin:0 0 8px;text-transform:capitalize}
+.day{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:12px;padding:10px 14px;margin:6px 0}
+.day .n{text-align:center;line-height:1}
+.day .n b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}
+.day .n span{font-size:13px;color:var(--mute);text-transform:capitalize}
+.day .t{font-weight:600}
+.day .s{color:var(--mute);font-size:14px}
+.day .h{font:700 20px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap;text-align:right}
+.day .h small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute)}
+.day.past{opacity:.45}
+.day.today{box-shadow:0 0 0 3px var(--c)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--blk);color:var(--blkInk);margin-left:6px;vertical-align:1px}
+@media(max-width:520px){.day{grid-template-columns:50px 1fr;gap:10px}.day .h{grid-column:2;text-align:left}.day .h small{display:inline;margin-left:6px}}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<main class="wrap" id="list"></main>
+
+<style>
+.notes{margin:34px 0 40px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px}
+.notes h2{margin:0 0 6px;font-size:24px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:4px 0}
+</style>
+<div class="wrap"><section class="notes">
+<h2>Da ricordare</h2>
+<ul>
+<li>Presenze: per ogni periodo arriva nel gruppo un modulo Google da compilare (SÌ/NO), poi la composizione dei gruppi.</li>
+<li>Pausa pranzo solo nelle giornate da 5 ore; nelle giornate da 3 ore non c'è merenda.</li>
+<li>Se finite in cima al Termen, almeno un genitore per gruppetto alla casetta di legno.</li>
+<li>Certificato medico a evotop@evolutionpresolana.it.</li>
+<li>Il calendario può cambiare per neve e meteo. Fonte: PDF «Programma Evo Top 2026-27» e messaggi del gruppo fino all'8/12.</li>
+</ul>
+</section></div>
+
+<script>
+{
+const H5=['11:30–16:30','5 ore'],H3=['11:30–14:30','3 ore'];
+const E=[];
+const add=(y,m,d,o)=>E.push({dt:new Date(y,m-1,d),...o});
+const course=(y,m,d,k,t,s)=>add(y,m,d,{k,t,s,h:k=='long'?H5:H3});
+// Immacolata
+add(2026,12,6,{k:'short',t:'Corso — Immacolata',h:['10:30–13:30','3 ore']});
+add(2026,12,7,{k:'short',t:'Corso — Immacolata',h:['10:30–13:30','3 ore']});
+// Natale
+add(2026,12,28,{k:'ev',t:'Parco RES: pattinaggio e pizzata',s:'Giornata extra al posto della pista; dettagli in arrivo nel gruppo',h:['Orari da comunicare','']});
+for(const[d,m,y]of[[29,12,2026],[30,12,2026],[31,12,2026],[2,1,2027],[3,1,2027],[4,1,2027],[5,1,2027]])course(y,m,d,'long','Corso di Natale','Con pausa pranzo');
+add(2027,1,6,{k:'ev',t:'Scadenza saldo quota',s:'Secondo 50% del pacchetto stagionale',h:['Entro oggi','']});
+// Weekend
+const ext={'2027-1-16':'Sera: camminata e cena al Rifugio Magnolini','2027-2-13':'Sera: EVO Night'};
+for(let d=new Date(2027,0,9);d<=new Date(2027,2,7);d.setDate(d.getDate()+1)){
+ const w=d.getDay(),y=d.getFullYear(),m=d.getMonth()+1,g=d.getDate();
+ if(w==6&&d<=new Date(2027,2,6))course(y,m,g,'long','Corso del sabato',ext[`${y}-${m}-${g}`]);
+ if(w==0){if(m==1&&g==31)add(y,m,g,{k:'ev',t:'Gara CSI di metà stagione',s:'Al Monte Pora — data data «al 99%»',h:['Orari da comunicare','']});else course(y,m,g,'short','Corso della domenica');}
+}
+add(2027,2,12,{k:'long',t:'Corso di Carnevale',h:H5});
+add(2027,3,13,{k:'ev',t:'Trofeo Evo Top',s:'Gara sociale di fine corso',h:['Orari da comunicare','']});
+add(2027,3,20,{k:'ev',t:'Gita finale fuori sede',s:'Giornata intera',h:['Tutto il giorno','']});
+add(2027,6,29,{k:'ev',t:'Campus estivo Les 2 Alpes',s:'Fino al 4 luglio — date in attesa di conferma',h:['6 giorni','']});
+E.sort((a,b)=>a.dt-b.dt);
+for(const e of E)if(ext&&e.s&&e.s.startsWith('Sera'))e.tag='serata';
+
+const col={long:'var(--red)',short:'var(--blue)',ev:'var(--blk)'};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const same=(a,b)=>a.getTime()==b.getTime();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wd=d=>d.toLocaleDateString('it-IT',{weekday:'short'});
+const mo=d=>d.toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+
+// prossimo
+const nx=E.find(e=>e.dt>=today),box=document.getElementById('next');
+if(nx){
+ const days=Math.round((nx.dt-today)/864e5);
+ const cd=days==0?'Oggi':days==1?'Domani':`Tra ${days} giorni`;
+ box.innerHTML=`<div class="sign" style="background:${col[nx.k]};${nx.k=='ev'?'color:var(--blkInk)':''}"><div><div class="d">${nx.dt.getDate()}</div><div class="m">${esc(nx.dt.toLocaleDateString('it-IT',{month:'short'}))}</div></div></div>
+ <div class="nx"><small>Prossimo appuntamento</small><div class="big">${esc(nx.t)}</div>
+ <div class="when">${esc(nx.dt.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · <b>${esc(nx.h[0])}</b>${nx.h[1]?' ('+esc(nx.h[1])+')':''}</div>
+ ${nx.s?`<div class="s" style="color:var(--mute)">${esc(nx.s)}</div>`:''}<span class="cd">${cd}</span></div>`;
+}else box.innerHTML='<div class="nx"><div class="big">Stagione conclusa</div></div>';
+
+// lista
+let f='all';
+const pastBox=document.getElementById('past');
+function render(){
+ const showPast=pastBox.checked;
+ const rows=E.filter(e=>(f=='all'||e.k==f)&&(showPast||e.dt>=today));
+ if(!rows.length){list.innerHTML='<p class="empty">Nessuna giornata da mostrare con questo filtro.</p>';return}
+ let out='',cur='';
+ for(const e of rows){
+  const m=mo(e.dt);
+  if(m!=cur){if(cur)out+='</section>';out+=`<section class="month"><h2>${esc(m)}</h2>`;cur=m}
+  const cls=['day',e.dt<today?'past':'',same(e.dt,today)?'today':''].join(' ');
+  out+=`<div class="${cls}" style="--c:${col[e.k]}"><div class="n"><b>${e.dt.getDate()}</b><span>${esc(wd(e.dt))}</span></div>
+  <div><div class="t">${esc(e.t)}${e.tag?`<span class="tag">${esc(e.tag)}</span>`:''}</div>${e.s?`<div class="s">${esc(e.s)}</div>`:''}</div>
+  <div class="h">${esc(e.h[0])}<small>${esc(e.h[1])}</small></div></div>`;
+ }
+ list.innerHTML=out+'</section>';
+}
+const list=document.getElementById('list');
+for(const b of document.querySelectorAll('.chip'))b.addEventListener('click',()=>{
+ f=b.dataset.f;for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c==b);
+ try{localStorage.setItem('evotop-f',f)}catch(_){}
+ render();
+});
+pastBox.addEventListener('change',render);
+try{const s=localStorage.getItem('evotop-f');if(s){const b=document.querySelector(`.chip[data-f="${s}"]`);if(b){f=s;for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c==b)}}}catch(_){}
+render();
+}
+</script>
+</body>
+</html>
